@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspirant's Chess Academy | Professional Training Elite Curriculum</title>
+    <style>
+        :root {
+            --bg-deep: #0a0c10;
+            --bg-card: #121620;
+            --bg-card-hover: #191f2d;
+            --accent-gold: #e5c158;
+            --accent-gold-hover: #f3d987;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #232d3f;
+
+            /* Level Color Identity Palette */
+            --pawn-color: #27ae60;
+            --knight-color: #2980b9;
+            --bishop-color: #8e44ad;
+            --queen-color: #e74c3c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cabinet Grotesk', 'Segoe UI', Inter, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(10, 12, 16, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            height: 55px;
+            padding: 5px;
+            border-radius: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+        .nav-toggle {
+            display: none;
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: 10px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 6px;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: var(--text-main);
+            border-radius: 999px;
+            transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+        }
+
+        .nav-toggle:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(229, 193, 88, 0.08);
+        }
+
+        .nav-toggle.is-open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .nav-toggle.is-open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.is-open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+
+        /* Hero Showcase Section */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: radial-gradient(circle at center, rgba(18, 22, 32, 0.4) 0%, var(--bg-deep) 100%),
+                        url('https://images.unsplash.com/photo-1529699211952-734e80c4d42b?q=80&w=1920') no-repeat center center/cover;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 12, 16, 0.75);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-tagline {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            background: var(--accent-gold);
+            color: #000;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 20px rgba(229, 193, 88, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background: var(--accent-gold-hover);
+            box-shadow: 0 8px 30px rgba(229, 193, 88, 0.5);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-hover));
+            color: #08090c;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(229, 193, 88, 0.28);
+        }
+
+        /* Grid Framework Metrics Panel */
+        .highlights-container {
+            max-width: 1300px;
+            margin: -60px auto 0 auto;
+            position: relative;
+            z-index: 10;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-icon {
+            font-size: 2.5rem;
+            background: rgba(255,255,255,0.04);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .metric-info h3 { font-size: 1.4rem; color: #fff; }
+        .metric-info p { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
+
+        /* Structured Curriculum Interface Section */
+        .section-wrapper {
+            max-width: 1300px;
+            margin: 100px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .section-header p {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Interactive Tabs for Level Filtering */
+        .tab-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active[data-level="all"] { border-color: var(--accent-gold); background: var(--accent-gold); color: #000; }
+        .tab-btn.active[data-level="pawn"] { border-color: var(--pawn-color); background: var(--pawn-color); color: #fff; }
+        .tab-btn.active[data-level="knight"] { border-color: var(--knight-color); background: var(--knight-color); color: #fff; }
+        .tab-btn.active[data-level="bishop"] { border-color: var(--bishop-color); background: var(--bishop-color); color: #fff; }
+        .tab-btn.active[data-level="queen"] { border-color: var(--queen-color); background: var(--queen-color); color: #fff; }
+
+        /* Main Master Layout Card rows */
+        .curriculum-list {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .curriculum-row {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .row-sidebar {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+            position: relative;
+        }
+
+        .curriculum-row.pawn .row-sidebar { background: linear-gradient(135deg, rgba(39, 174, 96, 0.2), rgba(10, 12, 16, 0.95)); border-right: 4px solid var(--pawn-color); }
+        .curriculum-row.knight .row-sidebar { background: linear-gradient(135deg, rgba(41, 128, 185, 0.2), rgba(10, 12, 16, 0.95)); border-right: 4px solid var(--knight-color); }
+        .curriculum-row.bishop .row-sidebar { background: linear-gradient(135deg, rgba(142, 68, 173, 0.2), rgba(10, 12, 16, 0.95)); border-right: 4px solid var(--bishop-color); }
+        .curriculum-row.queen .row-sidebar { background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(10, 12, 16, 0.95)); border-right: 4px solid var(--queen-color); }
+
+        .sidebar-meta .glyph {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-meta h3 { font-size: 2rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .sidebar-meta p { color: var(--text-muted); font-size: 0.95rem; margin-top: 4px; }
+
+        .sidebar-duration-tag {
+            background: rgba(255,255,255,0.06);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .row-stages-grid {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .stage-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s;
+        }
+
+        .stage-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .stage-card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pawn .stage-card-title { color: #4ade80; }
+        .knight .stage-card-title { color: #60a5fa; }
+        .bishop .stage-card-title { color: #c084fc; }
+        .queen .stage-card-title { color: #f87171; }
+
+        .stage-card ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .stage-card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+        }
+
+        .stage-card ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+            top: -2px;
+        }
+
+        .stage-card-goal {
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-gold);
+            font-size: 0.88rem;
+        }
+
+        .stage-card-goal strong {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .stage-card-footer-duration {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: right;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        /* Academy FAQ Accordion Panels */
+        .faq-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 20px 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-trigger:hover { color: var(--accent-gold); }
+
+        .faq-icon {
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-content {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .faq-item.open .faq-content {
+            max-height: 1000px;
+            padding-bottom: 20px;
+            transition: max-height 0.5s cubic-bezier(1, 0, 1, 0), padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            color: var(--accent-gold);
+        }
+
+        /* Enrollment Interactive Application Section */
+        .enroll-split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .enroll-info-panel {
+            background: linear-gradient(135deg, #161d2a 0%, var(--bg-deep) 100%);
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .enroll-info-panel h3 { font-size: 2.2rem; margin-bottom: 20px; color: #fff; }
+        .enroll-info-panel p { color: var(--text-muted); line-height: 1.7; margin-bottom: 30px; }
+
+        .contact-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-bullet-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-bullet-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(229,193,88,0.1);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-bullet-details h4 { font-size: 0.95rem; color: #fff; }
+        .contact-bullet-details p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+        .enroll-form-panel {
+            padding: 50px;
+        }
+
+        .form-row-double {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-element {
+            margin-bottom: 25px;
+        }
+
+        .form-element label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-element input, .form-element select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-element input:focus, .form-element select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(229,193,88,0.15);
+        }
+
+        .form-success-box {
+            display: none;
+            background: rgba(39, 174, 96, 0.15);
+            border: 1px solid var(--pawn-color);
+            color: #4ade80;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* Footer Structural Block */
+        footer {
+            background: #06080b;
+            border-top: 1px solid var(--border-color);
+            padding: 60px 20px 30px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            height: 100px;
+            padding: 4px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--accent-gold); }
+
+        .footer-copyright {
+            font-size: 0.8rem;
+            color: #475569;
+            margin-top: 30px;
+            border-top: 1px solid #141b25;
+            padding-top: 20px;
+        }
+
+        /* Adaptive Media Configurations */
+        @media (max-width: 1024px) {
+            .curriculum-row { grid-template-columns: 1fr; }
+            .row-sidebar { border-right: none !important; border-bottom: 4px solid; padding: 30px; }
+            .curriculum-row.pawn .row-sidebar { border-bottom-color: var(--pawn-color); }
+            .curriculum-row.knight .row-sidebar { border-bottom-color: var(--knight-color); }
+            .curriculum-row.bishop .row-sidebar { border-bottom-color: var(--bishop-color); }
+            .curriculum-row.queen .row-sidebar { border-bottom-color: var(--queen-color); }
+            .enroll-split-grid { grid-template-columns: 1fr; }
+            .enroll-info-panel { border-right: none; border-bottom: 1px solid var(--border-color); padding: 30px; }
+            .enroll-form-panel { padding: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 14px 16px;
+                align-items: center;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            .nav-links {
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 14px 0 4px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 12px 14px;
+                border: 1px solid var(--border-color);
+                border-radius: 10px;
+                background: rgba(255,255,255,0.02);
+                text-align: center;
+            }
+
+            .hero {
+                min-height: 78vh;
+                padding: 30px 16px;
+            }
+
+            .hero h1 { font-size: clamp(2.1rem, 8vw, 2.8rem); }
+            .hero p { font-size: 1.05rem; }
+            .hero-tagline { font-size: 0.9rem; letter-spacing: 2px; }
+
+            .highlights-container {
+                margin-top: -30px;
+                padding: 0 16px;
+                gap: 16px;
+            }
+
+            .metric-card {
+                padding: 20px;
+                gap: 14px;
+            }
+
+            .metric-icon {
+                width: 58px;
+                height: 58px;
+                font-size: 2rem;
+            }
+
+            .section-wrapper {
+                margin: 70px auto;
+                padding: 0 16px;
+            }
+
+            .section-header h2 { font-size: clamp(1.8rem, 6vw, 2.4rem); }
+
+            .tab-navigation {
+                gap: 10px;
+            }
+
+            .tab-btn {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .curriculum-list {
+                gap: 28px;
+            }
+
+            .row-stages-grid {
+                padding: 18px;
+                grid-template-columns: 1fr;
+            }
+
+            .stage-card {
+                padding: 18px;
+            }
+
+            .sidebar-meta h3 {
+                font-size: 1.6rem;
+            }
+
+            .sidebar-meta .glyph {
+                font-size: 3rem;
+            }
+
+            .faq-trigger {
+                padding: 18px 16px;
+                font-size: 1rem;
+                gap: 12px;
+            }
+
+            .faq-content {
+                padding: 0 16px;
+            }
+
+            .enroll-info-panel,
+            .enroll-form-panel {
+                padding: 22px 16px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .footer-logo {
+                height: 80px;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 320px;
+                padding: 15px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-logo {
+                height: 46px;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .metric-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .metric-info h3 {
+                font-size: 1.15rem;
+            }
+
+            .stage-card-title {
+                font-size: 1rem;
+            }
+
+            .contact-bullet-item {
+                align-items: flex-start;
+            }
+
+            .contact-bullet-icon {
+                flex-shrink: 0;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand-wrapper">
+            <img src="logo.png" alt="Aspirant's Chess Academy Logo" class="brand-logo">
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links">
+            <a href="#highlights">Highlights</a>
+            <a href="#curriculum">Curriculum</a>
+            <a href="#faq">FAQ</a>
+            <a href="#enroll">Enroll Online</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tagline">Aspirant's Chess Academy</p>
+            <h1>Strategic Excellence<br>From <span>Pawn to Queen</span></h1>
+            <p>Every move matters. Join an elite framework meticulously built to transform dedicated beginners into competitive masters through verified FIDE structures.</p>
+            <a href="#enroll" class="cta-btn">Book Free Assessment & Demo</a>
+        </div>
+    </section>
+
+    <section id="highlights" class="highlights-container">
+        <div class="metric-card">
+            <div class="metric-icon">📅</div>
+            <div class="metric-info">
+                <h3>3 Classes</h3>
+                <p>Scheduled sessions every week</p>
+            </div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon">⏱️</div>
+            <div class="metric-info">
+                <h3>60 Minutes</h3>
+                <p>Per class intensive focus tracking</p>
+            </div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon">🧩</div>
+            <div class="metric-info">
+                <h3>Puzzle Sessions</h3>
+                <p>Weekly strategic tactical drills</p>
+            </div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-icon">🏆</div>
+            <div class="metric-info">
+                <h3>Tournaments</h3>
+                <p>Monthly simulated practice matches</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="curriculum" class="section-wrapper">
+        <div class="section-header">
+            <h2>Elite Progression Curriculum</h2>
+            <p>Pawn ➔ Queen Progression System</p>
+        </div>
+
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-level="all">Full Spectrum View</button>
+            <button class="tab-btn" data-level="pawn">Level 1: Pawn</button>
+            <button class="tab-btn" data-level="knight">Level 2: Knight</button>
+            <button class="tab-btn" data-level="bishop">Level 3: Bishop</button>
+            <button class="tab-btn" data-level="queen">Level 4: Queen</button>
+        </div>
+
+        <div class="curriculum-list">
+
+            <div class="curriculum-row pawn" data-type="pawn">
+                <div class="row-sidebar">
+                    <div class="sidebar-meta">
+                        <div class="glyph">♟</div>
+                        <h3>Level 1<br>Pawn</h3>
+                        <p>Beginner Foundation</p>
+                    </div>
+                    <div class="sidebar-duration-tag">Total Duration: 3 Months</div>
+                </div>
+                <div class="row-stages-grid">
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">1A - New Starter</div>
+                            <ul>
+                                <li>Chess board setup parameters</li>
+                                <li>Mechanics of pieces movement</li>
+                                <li>Piece evaluation matrices</li>
+                                <li>Basic geometric captures</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Recognize all pieces instantly and execute error-free simple moves.</div>
+                            <div class="stage-card-footer-duration">Timeline: 1 Month</div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">1B - Basic Player</div>
+                            <ul>
+                                <li>Check & checkmate infrastructure</li>
+                                <li>Stalemate escape parameters</li>
+                                <li>Castling orientation laws</li>
+                                <li>Strict Touch-move discipline</li>
+                                <li>Full length simple match logs</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Play complete over-the-board competitive games correctly.</div>
+                            <div class="stage-card-footer-duration">Timeline: 1 Month</div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">1C - Confident Beginner</div>
+                            <ul>
+                                <li>En passant special laws</li>
+                                <li>Basic opening safety lines</li>
+                                <li>Simple patterns of calculation</li>
+                                <li>Mate-in-1 standard puzzles</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Play confidently without making any fundamental rule violations.</div>
+                            <div class="stage-card-footer-duration">Timeline: 1 Month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curriculum-row knight" data-type="knight">
+                <div class="row-sidebar">
+                    <div class="sidebar-meta">
+                        <div class="glyph">♞</div>
+                        <h3>Level 2<br>Knight</h3>
+                        <p>Intermediate Tactics</p>
+                    </div>
+                    <div class="sidebar-duration-tag">Total Duration: 4 Months</div>
+                </div>
+                <div class="row-stages-grid">
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">2A - Tactical Starter</div>
+                            <ul>
+                                <li>Double attack forks mechanics</li>
+                                <li>Absolute & Relative Pins</li>
+                                <li>Skewer attacks alignment</li>
+                                <li>Double attack configurations</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Identify and spot basic tactical opportunities in active games quickly.</div>
+                            <div class="stage-card-footer-duration">Timeline: 1 Month</div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">2B - Pattern Player</div>
+                            <ul>
+                                <li>Central occupation opening principles</li>
+                                <li>Traditional checkmate patterns</li>
+                                <li>Inter-piece spatial coordination</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Understand underlying attacking vectors and conceptual goals.</div>
+                            <div class="stage-card-footer-duration">Timeline: 1 Month</div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">2C - Game Player</div>
+                            <ul>
+                                <li>10-minute rapid games pacing</li>
+                                <li>Basic dynamic opening repertoire</li>
+                                <li>Advanced daily puzzle solving</li>
+                                <li>Structured analytical game review</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Win games consistently by converting concrete tactical themes.</div>
+                            <div class="stage-card-footer-duration">Timeline: 2 Months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curriculum-row bishop" data-type="bishop">
+                <div class="row-sidebar">
+                    <div class="sidebar-meta">
+                        <div class="glyph">♝</div>
+                        <h3>Level 3<br>Bishop</h3>
+                        <p>Advanced Strategy</p>
+                    </div>
+                    <div class="sidebar-duration-tag">Total Duration: 6 Months</div>
+                </div>
+                <div class="row-stages-grid">
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">3A - Strategy Starter</div>
+                            <ul>
+                                <li>Pawn structure structural islands</li>
+                                <li>Open files dominance & control</li>
+                                <li>Exploitation of weak outposts</li>
+                                <li>Active piece development speed</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Deeply digest the core principles of positional chess play.</div>
+                            <div class="stage-card-footer-duration">Timeline: 2 Months</div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">3B - Strong Player</div>
+                            <ul>
+                                <li>Middlegame conceptual planning</li>
+                                <li>Piece optimal rearrangement plans</li>
+                                <li>King safety structural profiling</li>
+                                <li>Candidate moves selection process</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Formulate strong plans mid-game under variable complex positions.</div>
+                            <div class="stage-card-footer-duration">Timeline: 2 Months</div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">3C - Tournament Prep</div>
+                            <ul>
+                                <li>Theoretical endgame patterns</li>
+                                <li>Own profile game diagnosis logs</li>
+                                <li>Simulated tournament matches</li>
+                                <li>Clock pacing and time management</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Perform confidently within official rated competitive tournaments.</div>
+                            <div class="stage-card-footer-duration">Timeline: 2 Months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curriculum-row queen" data-type="queen">
+                <div class="row-sidebar">
+                    <div class="sidebar-meta">
+                        <div class="glyph">♛</div>
+                        <h3>Level 4<br>Queen</h3>
+                        <p>Master Prep Certification</p>
+                    </div>
+                    <div class="sidebar-duration-tag">Total Duration: 9-12 Months</div>
+                </div>
+                <div class="row-stages-grid">
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">4A - Advanced Thinker</div>
+                            <ul>
+                                <li>Deep calculation tree visualization</li>
+                                <li>Comprehensive opening master book</li>
+                                <li>Advanced master positional planning</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Think deeper and visualize accurately in chaotic board environments.</div>
+                            <div class="stage-card-footer-duration">Timeline: 3 Months</div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">4B - Competitive Player</div>
+                            <ul>
+                                <li>Elite tournament level simulations</li>
+                                <li>Asymmetric clock management strategies</li>
+                                <li>High-complexity tactical motifs</li>
+                                <li>Practical decision-making under stress</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Maximize conversion percentages in performance metrics.</div>
+                            <div class="stage-card-footer-duration">Timeline: 3 Months</div>
+                        </div>
+                    </div>
+                    <div class="stage-card">
+                        <div>
+                            <div class="stage-card-title">4C - Performance Level</div>
+                            <ul>
+                                <li>Official FIDE preparation lines</li>
+                                <li>Chess database exploration utilities</li>
+                                <li>Psychological performance preparation</li>
+                                <li>Professional engine analysis methodologies</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="stage-card-goal"><strong>Primary Milestone Goal:</strong>Achieve tournament-ready standard for District and State events.</div>
+                            <div class="stage-card-footer-duration">Timeline: 3-6 Months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="faq" class="section-wrapper" style="border-top: 1px solid var(--border-color); padding-top: 80px;">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Academy Specific Information Guidelines</p>
+        </div>
+        <div class="faq-wrapper">
+            <div class="faq-item">
+                <button class="faq-trigger"><span>What age group do you accept students into the academy?</span><span class="faq-icon">+</span></button>
+                <div class="faq-content"><p>We accept prospective students starting from 4 years old up to senior players. Our curriculum tracks progress appropriately for the student's psychological profile.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger"><span>How are classes structured and delivered?</span><span class="faq-icon">+</span></button>
+                <div class="faq-content"><p>Classes take place 3 times per week, with each session lasting 60 minutes. Instruction involves interactive tactical whiteboard walkthroughs, weekly puzzle drill tests, and monthly simulated internal tournament brackets.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger"><span>Can a student transition between curriculum tiers faster?</span><span class="faq-icon">+</span></button>
+                <div class="faq-content"><p>Yes, the intervals provided correspond to default progressions. If our coaches observe that a student has surpassed their milestones early during evaluations, they will be instantly promoted to the next tier.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="enroll" class="section-wrapper">
+        <div class="enroll-split-grid">
+            <div class="enroll-info-panel">
+                <div>
+                    <h3>Begin Your Mastery Track</h3>
+                    <p>Apply for our next structured intake batch. Complete this application to schedule an interview assessment session with our academy master coaches.</p>
+                </div>
+                <div class="contact-bullets">
+                    <div class="contact-bullet-item">
+                        <div class="contact-bullet-icon">📍</div>
+                        <div class="contact-bullet-details">
+                            <h4>Main Headquarters Campus</h4>
+                            <p>Aspirant's Chess Academy HQ Building</p>
+                        </div>
+                    </div>
+                    <div class="contact-bullet-item">
+                        <div class="contact-bullet-icon">✉️</div>
+                        <div class="contact-bullet-details">
+                            <h4>Admissions Communication Center</h4>
+                            <p>admissions@aspirantschess.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="enroll-form-panel">
+                <div class="form-success-box" id="enrollSuccess"></div>
+                
+                <form id="academyRegistrationForm" onsubmit="executeEnrollment(event)">
+                    <div class="form-row-double">
+                        <div class="form-element">
+                            <label for="fullName">Student Legal Full Name</label>
+                            <input type="text" id="fullName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-element">
+                            <label for="studentAge">Age Profile</label>
+                            <input type="number" id="studentAge" required min="4" max="99" placeholder="12">
+                        </div>
+                    </div>
+                    <div class="form-element">
+                        <label for="parentPhone">Primary Guardian Mobile Line</label>
+                        <input type="tel" id="parentPhone" required pattern="[0-9]{10}" placeholder="10 digit phone contact number">
+                    </div>
+                    <div class="form-element">
+                        <label for="selectedTier">Target Starting Curriculum Level</label>
+                        <select id="selectedTier" required>
+                            <option value="">-- Click to choose class selection profile --</option>
+                            <option value="Level 1: Pawn Foundation Block">Level 1: Pawn (Beginner Foundation)</option>
+                            <option value="Level 2: Knight Tactical Block">Level 2: Knight (Intermediate Tactics)</option>
+                            <option value="Level 3: Bishop Strategy Block">Level 3: Bishop (Advanced Strategy)</option>
+                            <option value="Level 4: Queen Master Prep Block">Level 4: Queen (Master Prep Certification)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit">Submit Official Application File</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="logo.png" alt="Aspirant's Chess Academy Footer Corporate Logo" class="footer-logo">
+        <div class="footer-links">
+            <a href="#highlights">Academy Highlights</a>
+            <a href="#curriculum">Academic Tiers</a>
+            <a href="#faq">Faq Database</a>
+            <a href="#enroll">Enroll Portal</a>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">"Every move matters." Professional Chess Training Framework Organization.</p>
+        <p class="footer-copyright">© 2026 Aspirant's Chess Academy. Engineered for competitive mastery. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile Navigation Controller
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        function setNavState(isOpen) {
+            navLinks.classList.toggle('open', isOpen);
+            navToggle.classList.toggle('is-open', isOpen);
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        navToggle?.addEventListener('click', () => {
+            const isOpen = navLinks.classList.contains('open');
+            setNavState(!isOpen);
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) setNavState(false);
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) setNavState(false);
+        });
+
+        // Tab Filtering Controller Logic
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const rows = document.querySelectorAll('.curriculum-row');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(t => t.classList.remove('active'));
+                btn.classList.add('active');
+
+                const levelFilter = btn.getAttribute('data-level');
+
+                rows.forEach(row => {
+                    if (levelFilter === 'all' || row.getAttribute('data-type') === levelFilter) {
+                        row.style.display = 'grid';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Accordion Interaction Control Logic
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+
+        faqTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                const isOpen = item.classList.contains('open');
+
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // Client Form Application Controller Submission Engine
+        function executeEnrollment(e) {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('fullName').value;
+            const chosenTier = document.getElementById('selectedTier').value;
+            const notificationBox = document.getElementById('enrollSuccess');
+
+            notificationBox.innerHTML = `🏁 <strong>Application Logged Successfully!</strong><br>Thank you for submitting your profile file, <strong>${nameInput}</strong>. Your entry choice for <strong>${chosenTier}</strong> has been received by our Admissions office. Expect an evaluation communication shortly.`;
+            notificationBox.style.display = 'block';
+
+            document.getElementById('academyRegistrationForm').reset();
+            document.getElementById('enroll').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
